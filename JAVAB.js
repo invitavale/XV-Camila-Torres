@@ -59,6 +59,13 @@ function enterWithMusicClick() {
     playMusic(); // síncrono dentro del gesto -> funciona en Safari/iPhone
 }
 
+// Llamada desde intro.js dentro del toque que abre el sobre
+function startMusicFromGesture() {
+    enableMusic = true;
+    playMusic(); // síncrono dentro del gesto -> funciona en Safari/iPhone
+}
+window.startMusicFromGesture = startMusicFromGesture;
+
 function enterWithoutMusicClick() {
     enableMusic = false;
     hideWelcomeModal();
@@ -133,11 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeCarousel();
     setupMusic();
 
-    // Mostrar el modal de bienvenida para elegir con/sin música
-    const modal = document.getElementById('welcomeModal');
-    if (modal) {
-        modal.style.display = 'flex';
-    }
+    // El intro del sobre (intro.js) reemplaza el modal de bienvenida
 });
 
 function updateMusicIcon() {
@@ -410,3 +413,85 @@ function showToast(title, message) {
     clearCaches();
   }
 })();
+
+// Brillo: estrellas que titilan DENTRO de cada sección (detrás de las tarjetas
+// y del texto). Se mueven con el scroll y nunca tapan la portada.
+document.addEventListener('DOMContentLoaded', function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sections = document.querySelectorAll('.countdown-section, .events-section, .party-section, .gifts-section, .rsvp-section, .footer');
+    const PANELS = '.panel, .event-card, .party-container, .gifts-container, .rsvp-container, .final-panel';
+    const layers = [];
+
+    // Coloca estrellas SOLO en los espacios libres (nunca detrás de tarjetas o texto)
+    function fillLayer(sec, layer) {
+        layer.innerHTML = '';
+        const sr = sec.getBoundingClientRect();
+        if (!sr.width || !sr.height) return;
+        const pad = 10;
+        const blocks = Array.from(sec.querySelectorAll(PANELS)).map(function (el) {
+            const r = el.getBoundingClientRect();
+            return { l: r.left - sr.left - pad, t: r.top - sr.top - pad, r: r.right - sr.left + pad, b: r.bottom - sr.top + pad };
+        });
+        const target = Math.max(8, Math.min(40, Math.round(sr.height / 24)));
+        let placed = 0, tries = 0;
+        while (placed < target && tries < target * 40) {
+            tries++;
+            const x = Math.random() * sr.width, y = Math.random() * sr.height;
+            if (blocks.some(function (b) { return x > b.l && x < b.r && y > b.t && y < b.b; })) continue;
+            const el = document.createElement('i');
+            const big = Math.random() < 0.3;
+            if (big) el.className = 'star';
+            el.style.setProperty('--x', (x / sr.width * 100).toFixed(2) + '%');
+            el.style.setProperty('--y', (y / sr.height * 100).toFixed(2) + '%');
+            el.style.setProperty('--s', (big ? 2.5 + Math.random() * 3 : 1.2 + Math.random() * 2.2).toFixed(1) + 'px');
+            el.style.setProperty('--d', (2.4 + Math.random() * 3.6).toFixed(2) + 's');
+            el.style.setProperty('--delay', (-Math.random() * 6).toFixed(2) + 's');
+            layer.appendChild(el);
+            placed++;
+        }
+    }
+
+    sections.forEach(function (sec) {
+        const layer = document.createElement('div');
+        layer.className = 'section-stars';
+        layer.setAttribute('aria-hidden', 'true');
+        sec.insertBefore(layer, sec.firstChild);
+        layers.push(layer);
+    });
+    function fillAll() { sections.forEach(function (sec, i) { fillLayer(sec, layers[i]); }); }
+    // esperar a que carguen fuentes/imágenes para medir bien
+    window.addEventListener('load', function () { setTimeout(fillAll, 300); });
+    fillAll();
+    let rz, lastW = window.innerWidth;
+    window.addEventListener('resize', function () {
+        if (Math.abs(window.innerWidth - lastW) < 2) return; // ignora barra del navegador al hacer scroll
+        lastW = window.innerWidth;
+        clearTimeout(rz); rz = setTimeout(fillAll, 400);
+    });
+
+    // Estrella fugaz de vez en cuando, en una sección que esté a la vista
+    function shoot() {
+        if (!document.hidden && !document.getElementById('introScreen')) {
+            const visible = layers.filter(function (l) {
+                const r = l.getBoundingClientRect();
+                return r.bottom > 0 && r.top < window.innerHeight;
+            });
+            if (visible.length) {
+                const layer = visible[Math.floor(Math.random() * visible.length)];
+                const st = document.createElement('b');
+                st.className = 'shooting-star';
+                st.style.setProperty('--sx', (25 + Math.random() * 65).toFixed(1) + '%');
+                st.style.setProperty('--sy', (Math.random() * 45).toFixed(1) + '%');
+                layer.appendChild(st);
+                setTimeout(function () { st.remove(); }, 1600);
+            }
+        }
+        setTimeout(shoot, 4500 + Math.random() * 5000);
+    }
+    setTimeout(shoot, 3500);
+});
+
+function showGifts() {
+    window.open('https://cuentapro11.github.io/numero-cuenta-ejemplo/', '_blank');
+}
+
