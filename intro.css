@@ -561,3 +561,11 @@ html.intro-revealing .hero-text > :nth-child(6) { transition-delay: 1.6s; }
     100% { opacity: 0; transform: translateX(calc(108vw + 140px)) scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-shooting-star { display: none; } }
+
+/* Camila: mensaje más corto -> panel centrado verticalmente y letra un poco más grande */
+.msg-panel {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.msg-text { font-size: min(6.8cqw, 3.35cqh); line-height: 1.25; }
+.msg-sign { margin-top: 0; }
