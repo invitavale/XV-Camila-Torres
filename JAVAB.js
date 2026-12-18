@@ -330,10 +330,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Funciones de los botones
 function openLocation(location) {
-    // Enlaces de ejemplo (dirección ficticia) - ceremonia y celebración
+    // Ubicación de la fiesta
     const mapsUrls = {
-        ceremony: "https://maps.app.goo.gl/jGF4dqpyfrakbxSTA",
-        reception: "https://maps.app.goo.gl/jGF4dqpyfrakbxSTA"
+        ceremony: "https://maps.app.goo.gl/ZtEvNLDSb4Dq4xgg7",
+        reception: "https://maps.app.goo.gl/ZtEvNLDSb4Dq4xgg7"
     };
     const mapsUrl = mapsUrls[location] || mapsUrls.ceremony;
     window.open(mapsUrl, '_blank');
@@ -369,8 +369,10 @@ function showGifts() {
 }
 
 function confirmAttendance() {
-    // Ejemplo: aquí se debe colocar el enlace real al formulario de Google Forms.
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLSdIYoM33yAkMmS4DZCRVmO9_IE0gZT4eEw8cV0r2PgWlYE0Ag/viewform?usp=header', '_blank');
+    // Confirmación por WhatsApp
+    const telefono = '18099159008';
+    const mensaje = '¡Hola! Confirmo mi asistencia a los XV años de Camila Torres el sábado 9 de enero de 2027. ✨';
+    window.open('https://wa.me/' + telefono + '?text=' + encodeURIComponent(mensaje), '_blank');
 }
 
 // Sistema de Toast
