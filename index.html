@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=28">
+    <link rel="stylesheet" href="CCSB.css?v=29">
     <link rel="stylesheet" href="intro.css?v=2">
     <link rel="preload" as="image" href="fondo-cielo.jpg">
     <noscript><style>.intro{display:none!important}html.intro-active,html.intro-active body{overflow:auto!important;height:auto}html.intro-active .hero-bg,html.intro-active .hero-text>*,html.intro-active .top-garland{opacity:1!important;filter:none!important;scale:1!important;translate:none!important}</style></noscript>
@@ -319,15 +319,9 @@
 
         <!-- Modal Dress Code -->
         <div id="dresscodeModal" class="modal-overlay" onclick="closeDressCodeModal(event)">
-            <div class="dresscode-modal" onclick="event.stopPropagation()">
+            <div class="dresscode-modal dresscode-modal--img" onclick="event.stopPropagation()">
                 <button class="modal-close" onclick="closeDressCodeModal()" aria-label="Cerrar">&times;</button>
-                <h2 class="modal-title-dark">Código de Vestimenta</h2>
-                <p class="modal-text-dark">No blanco · No amarillo · No rojo</p>
-                <div class="dresscode-colors">
-                    <span class="color-dot" style="background:#ffffff;" title="No blanco"></span>
-                    <span class="color-dot" style="background:#f4d03f;" title="No amarillo"></span>
-                    <span class="color-dot" style="background:#e74c3c;" title="No rojo"></span>
-                </div>
+                <img class="dresscode-img" src="codigo-vestimenta.jpg?v=1" alt="Código de vestimenta: elegante y fresco. Caballeros: camisa y pantalón de vestir. Damas y niñas: vestidos largos o cortos. Colores: azul pastel, beige, blanco, rosado, lila, verde menta, durazno y amarillo suave" loading="lazy">
             </div>
         </div>
 

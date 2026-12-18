@@ -2676,3 +2676,32 @@ body { color: #EDE6D3; }
 @media (max-width: 400px) {
     .hero-text .names { font-size: 2.9rem; }
 }
+
+/* Código de vestimenta como imagen */
+.dresscode-modal.dresscode-modal--img {
+    max-width: 760px;
+    width: 94%;
+    padding: 0;
+    overflow: hidden;
+    max-height: 92vh;
+}
+.dresscode-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 92vh;
+    object-fit: contain;
+}
+.dresscode-modal.dresscode-modal--img .modal-close {
+    z-index: 2;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 13, 36, 0.7);
+    color: #F2C94C;
+    border-radius: 50%;
+}
