@@ -364,9 +364,6 @@ function closeDressCodeModal() {
     }
 }
 
-function showGifts() {
-    window.open('https://cuentapro11.github.io/numero-cuenta-ejemplo/', '_blank');
-}
 
 function confirmAttendance() {
     // Confirmación por WhatsApp
@@ -493,7 +490,25 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(shoot, 3500);
 });
 
-function showGifts() {
-    window.open('https://cuentapro11.github.io/numero-cuenta-ejemplo/', '_blank');
+function copyGiftAccount() {
+    const numero = '9602136483';
+    const listo = () => showToast('¡Copiado!', 'Cuenta Banreservas ' + numero);
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(numero).then(listo).catch(() => copiarRespaldo(numero, listo));
+    } else {
+        copiarRespaldo(numero, listo);
+    }
+}
+
+function copiarRespaldo(texto, listo) {
+    const campo = document.createElement('textarea');
+    campo.value = texto;
+    campo.setAttribute('readonly', '');
+    campo.style.position = 'fixed';
+    campo.style.opacity = '0';
+    document.body.appendChild(campo);
+    campo.select();
+    try { document.execCommand('copy'); listo(); } catch (e) {}
+    document.body.removeChild(campo);
 }
 
