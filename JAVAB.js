@@ -493,16 +493,10 @@ document.addEventListener('DOMContentLoaded', function () {
 function toggleGiftAccount() {
     const caja = document.getElementById('giftAccount');
     const boton = document.getElementById('giftToggle');
-    const abrir = caja.hasAttribute('hidden');
-    if (abrir) {
-        caja.removeAttribute('hidden');
-        requestAnimationFrame(() => caja.classList.add('is-open'));
-    } else {
-        caja.classList.remove('is-open');
-        caja.setAttribute('hidden', '');
-    }
-    boton.textContent = abrir ? 'Ocultar datos bancarios' : 'Ver datos bancarios';
-    boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    caja.removeAttribute('hidden');
+    requestAnimationFrame(() => caja.classList.add('is-open'));
+    boton.setAttribute('aria-expanded', 'true');
+    boton.style.setProperty('display', 'none', 'important');
 }
 
 function copyGiftAccount() {
