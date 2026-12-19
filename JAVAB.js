@@ -490,14 +490,19 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(shoot, 3500);
 });
 
-function toggleGiftAccount() {
-    const caja = document.getElementById('giftAccount');
-    const boton = document.getElementById('giftToggle');
-    caja.removeAttribute('hidden');
-    requestAnimationFrame(() => caja.classList.add('is-open'));
-    boton.setAttribute('aria-expanded', 'true');
-    boton.style.setProperty('display', 'none', 'important');
+function showGiftModal() {
+    const modal = document.getElementById('giftModal');
+    if (modal) modal.style.display = 'flex';
 }
+
+function closeGiftModal() {
+    const modal = document.getElementById('giftModal');
+    if (modal) modal.style.display = 'none';
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeGiftModal();
+});
 
 function copyGiftAccount() {
     const numero = '9602136483';

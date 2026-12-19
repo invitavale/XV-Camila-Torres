@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=29">
+    <link rel="stylesheet" href="CCSB.css?v=30">
     <link rel="stylesheet" href="intro.css?v=2">
     <link rel="preload" as="image" href="fondo-cielo.jpg">
     <noscript><style>.intro{display:none!important}html.intro-active,html.intro-active body{overflow:auto!important;height:auto}html.intro-active .hero-bg,html.intro-active .hero-text>*,html.intro-active .top-garland{opacity:1!important;filter:none!important;scale:1!important;translate:none!important}</style></noscript>
@@ -265,20 +265,13 @@
         <section class="gifts-section">
             <div class="gifts-container">
                 <h2 class="section-title">Regalos</h2>
-                <p class="section-subtitle">Tu presencia es mi mejor regalo. Si además deseas tener un detalle conmigo, el día de la fiesta habrá una <strong>lluvia de sobres</strong>.</p>
+                <p class="section-subtitle">Si deseas regalarme algo más que tu hermosa presencia.</p>
                 
                 <div class="gift-icon modern-icon">
                     <img src="icono-regalo.png" alt="Regalo" class="icon-img">
                 </div>
 
-                <button class="btn-wedding" id="giftToggle" onclick="toggleGiftAccount()" aria-expanded="false" aria-controls="giftAccount">Ver más</button>
-
-                <div class="gift-account" id="giftAccount" hidden>
-                    <p class="gift-account-row"><span>Banco</span>Banreservas</p>
-                    <p class="gift-account-row"><span>Titular</span>Genesis Marval</p>
-                    <p class="gift-account-row"><span>Cuenta</span><strong>9602136483</strong></p>
-                    <button type="button" class="gift-copy" onclick="copyGiftAccount()">Copiar número de cuenta</button>
-                </div>
+                <button class="btn-wedding" onclick="showGiftModal()">Ver más</button>
             </div>
         </section>
         <!-- RSVP -->
@@ -332,6 +325,35 @@
             </div>
         </div>
 
+        <!-- Modal de regalos -->
+        <div id="giftModal" class="modal-overlay" onclick="closeGiftModal()">
+            <div class="gift-modal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeGiftModal()" aria-label="Cerrar">&times;</button>
+                <h3 class="gift-modal-title" id="giftModalTitle">Mi regalo</h3>
+                <p class="gift-modal-lead">Tu presencia es mi mejor regalo, y compartir esta noche contigo ya me hace muy feliz.</p>
+
+                <div class="gift-option">
+                    <p class="gift-option-label">Lluvia de sobres</p>
+                    <p class="gift-option-text">Si deseas tener un detalle conmigo, el día de la fiesta habrá una lluvia de sobres para quien quiera obsequiarme un regalo en efectivo.</p>
+                </div>
+
+                <div class="gift-divider"><span>o también</span></div>
+
+                <div class="gift-option">
+                    <p class="gift-option-label">Transferencia bancaria</p>
+                    <p class="gift-option-text">Si te resulta más cómodo, puedes hacerlo a esta cuenta:</p>
+                    <div class="gift-account">
+                        <p class="gift-account-row"><span>Banco</span>Banreservas</p>
+                        <p class="gift-account-row"><span>Titular</span>Genesis Marval</p>
+                        <p class="gift-account-row"><span>Cuenta</span><strong>9602136483</strong></p>
+                    </div>
+                    <button type="button" class="gift-copy" onclick="copyGiftAccount()">Copiar número de cuenta</button>
+                </div>
+
+                <p class="gift-modal-thanks">¡Gracias de corazón! ✨</p>
+            </div>
+        </div>
+
         <!-- Toast notification -->
         <div id="toast" class="toast">
             <div id="toastContent"></div>
@@ -349,7 +371,7 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=23" defer></script>
+        <script src="JAVAB.js?v=24" defer></script>
         <script src="intro.js?v=1" defer></script>
 </body>
 </html>
