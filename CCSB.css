@@ -2707,16 +2707,29 @@ body { color: #EDE6D3; }
 }
 
 /* ---------- Datos de cuenta para regalos ---------- */
+.gifts-container .gift-note {
+    order: 3;
+    margin: 0 auto 1rem;
+    max-width: 300px;
+    font-size: 0.95rem;
+    color: hsl(var(--foreground) / 0.8);
+}
 .gift-account {
-    order: 2;
-    margin: 0.5rem auto 1.5rem;
+    order: 4;
+    width: 100%;
     max-width: 320px;
+    margin: 1.25rem auto 0;
     padding: 1rem 1.25rem;
     border: 1px solid hsl(var(--gold) / 0.45);
     border-radius: 14px;
     background: hsl(var(--background) / 0.55);
     text-align: left;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
 }
+.gift-account[hidden] { display: none !important; }
+.gift-account.is-open { opacity: 1; transform: none; }
 .gift-account-row {
     display: flex;
     justify-content: space-between;
@@ -2725,11 +2738,16 @@ body { color: #EDE6D3; }
     color: hsl(var(--foreground));
     font-size: 1rem;
 }
-.gift-account-row span {
-    color: hsl(var(--gold));
-    letter-spacing: 0.04em;
-}
-.gift-account-row strong {
-    font-weight: 600;
-    letter-spacing: 0.06em;
+.gift-account-row span { color: hsl(var(--gold)); letter-spacing: 0.04em; }
+.gift-account-row strong { font-weight: 600; letter-spacing: 0.06em; }
+.gifts-container .gift-account .gift-copy {
+    display: block;
+    margin: 0.85rem auto 0.15rem;
+    padding: 0.45rem 1.1rem !important;
+    background: transparent !important;
+    border: 1px solid hsl(var(--gold) / 0.6) !important;
+    color: hsl(var(--gold)) !important;
+    font-size: 0.85rem;
+    box-shadow: none !important;
+    cursor: pointer;
 }

@@ -490,6 +490,21 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(shoot, 3500);
 });
 
+function toggleGiftAccount() {
+    const caja = document.getElementById('giftAccount');
+    const boton = document.getElementById('giftToggle');
+    const abrir = caja.hasAttribute('hidden');
+    if (abrir) {
+        caja.removeAttribute('hidden');
+        requestAnimationFrame(() => caja.classList.add('is-open'));
+    } else {
+        caja.classList.remove('is-open');
+        caja.setAttribute('hidden', '');
+    }
+    boton.textContent = abrir ? 'Ocultar datos bancarios' : 'Ver datos bancarios';
+    boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+}
+
 function copyGiftAccount() {
     const numero = '9602136483';
     const listo = () => showToast('¡Copiado!', 'Cuenta Banreservas ' + numero);
