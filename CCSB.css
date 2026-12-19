@@ -2722,7 +2722,7 @@ body { color: #EDE6D3; }
     color: hsl(var(--foreground));
 }
 .gift-modal-title {
-    margin: 0 0 0.6rem;
+    margin: 0 0 1.2rem;
     font-family: 'Playfair Display', serif;
     font-style: italic;
     font-size: 1.9rem;
